@@ -24,9 +24,25 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
                 <configuration>
-                    <source>8</source>
-                    <target>8</target>
+                    <release>8</release>
+                    <forceJavacCompilerUse>true</forceJavacCompilerUse>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.34</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+                <configuration>
+                    <useModulePath>false</useModulePath>
                 </configuration>
             </plugin>
             <plugin>
@@ -145,7 +161,7 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.18.20</version>
+            <version>1.18.34</version>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
@@ -157,13 +173,6 @@
             <artifactId>junit-jupiter</artifactId>
             <version>5.6.3</version>
             <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>com.yonghui</groupId>
-            <artifactId>captain-bootstrap</artifactId>
-            <version>1.0.6</version>
-            <!--            <scope>test</scope>-->
         </dependency>
     </dependencies>
 
